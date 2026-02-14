@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EL Houssaine EL Mansouri — Développeur Full Stack Java/Angular</title>
+  <meta name="description" content="Portfolio / CV en ligne — Développeur Full Stack Java/Angular (Spring Boot) — Microservices, CI/CD, Tests automatisés, Kafka." />
+  <meta name="theme-color" content="#0b1020" />
+
+  <style>
+    /* -------------------------
+      Design tokens
+    --------------------------*/
+    :root{
+      --bg0:#070a14;
+      --bg1:#0b1020;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.09);
+      --stroke: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.66);
+      --muted2: rgba(255,255,255,.52);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 28px;
+      --max: 1120px;
+
+      --a: #6ee7ff; /* cyan */
+      --b: #a78bfa; /* purple */
+      --c: #34d399; /* green */
+      --d: #fb7185; /* rose */
+
+      --ring: 0 0 0 6px rgba(110,231,255,.12);
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(110,231,255,.10), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(167,139,250,.12), transparent 55%),
+        radial-gradient(800px 600px at 70% 90%, rgba(52,211,153,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1) 60%, #070a14);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ text-decoration:none; }
+    .container{ width:min(var(--max), calc(100% - 48px)); margin:0 auto; }
+
+    /* -------------------------
+      Top nav
+    --------------------------*/
+    .nav{
+      position: sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(7,10,20,.75), rgba(7,10,20,.35));
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width: 220px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius: 14px;
+      background:
+        radial-gradient(14px 14px at 30% 30%, rgba(255,255,255,.55), transparent 55%),
+        linear-gradient(135deg, rgba(110,231,255,.85), rgba(167,139,250,.85));
+      box-shadow: 0 10px 30px rgba(110,231,255,.14), 0 10px 40px rgba(167,139,250,.12);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .brand h1{
+      margin:0;
+      font-size:14px;
+      line-height:1.2;
+      letter-spacing:.2px;
+      font-weight:750;
+    }
+    .brand p{
+      margin:0;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .nav-links{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 13px;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease, color .2s ease;
+      user-select:none;
+    }
+    .pill:hover{ transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); color: var(--text); }
+    .pill.active{ color: var(--text); border-color: rgba(110,231,255,.35); background: rgba(110,231,255,.08); box-shadow: var(--ring); }
+
+    .cta{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.18));
+      box-shadow: 0 14px 40px rgba(110,231,255,.10);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 13px;
+      transition: transform .15s ease, filter .2s ease, border-color .2s ease;
+    }
+    .cta:hover{ transform: translateY(-1px); filter: brightness(1.08); border-color: rgba(255,255,255,.22); }
+    .cta svg{ opacity:.9 }
+
+    /* -------------------------
+      Hero
+    --------------------------*/
+    header{ position:relative; padding: 56px 0 28px; }
+    .hero{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 22px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .hero{ grid-template-columns: 1fr; } }
+
+    .hero-card{
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(420px 220px at 20% 10%, rgba(110,231,255,.16), transparent 60%),
+        radial-gradient(420px 240px at 80% 20%, rgba(167,139,250,.18), transparent 60%),
+        radial-gradient(420px 240px at 70% 90%, rgba(52,211,153,.12), transparent 60%);
+      pointer-events:none;
+      filter:saturate(1.1);
+    }
+    .hero-card > *{ position:relative; z-index:1; }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .2px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(110,231,255,.55));
+      box-shadow: 0 0 0 6px rgba(110,231,255,.10);
+    }
+
+    .title{
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.6px;
+      font-weight: 820;
+    }
+    .subtitle{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 65ch;
+    }
+
+    .badges{ display:flex; flex-wrap:wrap; gap:10px; margin: 18px 0 8px; }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .badge b{ color: var(--text); font-weight: 700; }
+
+    .hero-actions{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 16px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 14px;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.18); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.18));
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 18px 50px rgba(110,231,255,.12);
+    }
+
+    .side-card{
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow2);
+      padding: 18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .side-card::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(320px 220px at 50% 30%, rgba(251,113,133,.12), transparent 60%);
+      pointer-events:none;
+    }
+    .side-card > *{ position:relative; z-index:1; }
+
+    .contact-grid{
+      display:grid;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .contact-item{
+      display:flex; align-items:flex-start; gap:10px;
+      padding: 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+    }
+    .contact-item small{ display:block; color: var(--muted2); margin-bottom: 2px; }
+    .contact-item a{ color: var(--text); text-decoration:none; }
+    .contact-item a:hover{ text-decoration: underline; text-decoration-color: rgba(110,231,255,.35); }
+
+    /* -------------------------
+      Sections
+    --------------------------*/
+    section{ padding: 26px 0; }
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom: 12px;
+    }
+    .section-title{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: .2px;
+      font-weight: 800;
+    }
+    .section-desc{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      max-width: 72ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 920px){ .grid{ grid-template-columns: 1fr; } }
+
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow2);
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size: 15px;
+      letter-spacing:.2px;
+    }
+    .card p{ margin:0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    /* Timeline experience */
+    .timeline{ display:grid; gap: 12px; }
+    .xp{
+      position:relative;
+      padding: 16px 16px 16px 52px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+    }
+    .xp::before{
+      content:"";
+      position:absolute;
+      left:18px; top:18px;
+      width:18px; height:18px;
+      border-radius:999px;
+      background: linear-gradient(135deg, rgba(110,231,255,.95), rgba(167,139,250,.95));
+      box-shadow: 0 0 0 6px rgba(110,231,255,.10);
+    }
+    .xp::after{
+      content:"";
+      position:absolute;
+      left:26px; top:42px; bottom:-30px;
+      width:2px;
+      background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0));
+    }
+    .xp:last-child::after{ display:none; }
+
+    .xp-top{
+      display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; justify-content:space-between;
+      margin-bottom: 8px;
+    }
+    .xp-role{
+      font-weight: 820;
+      letter-spacing: .2px;
+    }
+    .xp-meta{
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .xp ul{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .xp li{ margin: 6px 0; }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 12px; }
+    .chip{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.10);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Skills */
+    .skills{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 920px){ .skills{ grid-template-columns: 1fr; } }
+
+    .skill{
+      display:grid; gap:10px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .skill-head{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .skill b{ font-size: 13px; letter-spacing:.2px; }
+    .skill small{ color: var(--muted2); }
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(110,231,255,.95), rgba(167,139,250,.90), rgba(52,211,153,.85));
+      transition: width 1.1s cubic-bezier(.2,.8,.2,1);
+      box-shadow: 0 8px 30px rgba(110,231,255,.12);
+    }
+
+    /* Footer */
+    footer{
+      padding: 34px 0 44px;
+      color: var(--muted2);
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      margin-top: 10px;
+    }
+
+    /* -------------------------
+      Scroll reveal animations
+    --------------------------*/
+    .reveal{
+      opacity:0;
+      transform: translateY(12px);
+      transition: opacity .7s ease, transform .7s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0px);
+    }
+    .shine{
+      position:relative;
+      overflow:hidden;
+    }
+    .shine::before{
+      content:"";
+      position:absolute; top:-120%; left:-40%;
+      width:60%; height:240%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+      transform: rotate(18deg);
+      animation: shine 7s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes shine{
+      0%{ transform: translateX(-120%) rotate(18deg); opacity: .0; }
+      12%{ opacity:.9; }
+      26%{ transform: translateX(220%) rotate(18deg); opacity: .0; }
+      100%{ transform: translateX(220%) rotate(18deg); opacity: 0; }
+    }
+
+    /* Background particles (subtle) */
+    .particles{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      opacity:.55;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas class="particles" id="particles"></canvas>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>EL HOUSSAINE EL MANSOURI</h1>
+          <p>Développeur Full Stack • Java / Angular</p>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a class="pill" href="#profil">Profil</a>
+        <a class="pill" href="#experience">Expérience</a>
+        <a class="pill" href="#competences">Compétences</a>
+        <a class="pill" href="#realisations">Valeur</a>
+        <a class="pill" href="#formation">Formation</a>
+        <a class="cta" href="#contact" title="Me contacter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 4h16v16H4V4Z" stroke="currentColor" opacity=".35"/>
+            <path d="M7 9h10M7 12h10M7 15h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Contact
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="container">
+    <div class="hero">
+      <div class="hero-card shine reveal" id="profil">
+        <div class="kicker">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Disponible pour missions / CDI — Paris</span>
+        </div>
+
+        <h2 class="title">
+          Développeur Full Stack<br/>
+          <span style="background: linear-gradient(90deg, rgba(110,231,255,.95), rgba(167,139,250,.95));
+                       -webkit-background-clip:text; background-clip:text; color:transparent;">
+            Java / Angular (Spring Boot)
+          </span>
+        </h2>
+
+        <p class="subtitle">
+          +8 ans d’expérience sur des applications web complexes : modernisation Angular, microservices Spring Boot,
+          API REST, Kafka, CI/CD (Jenkins/GitLab), tests automatisés (JUnit, Jest, Karate) et qualité logicielle
+          (Clean Code, SOLID, TDD/BDD).
+        </p>
+
+        <div class="badges">
+          <span class="badge"><b>Angular</b> 8→19+ (Material, RxJS)</span>
+          <span class="badge"><b>Java</b> 8→17+ (Spring Boot 3)</span>
+          <span class="badge"><b>CI/CD</b> Jenkins • GitLab</span>
+          <span class="badge"><b>Tests</b> JUnit • Jest • Karate</span>
+          <span class="badge"><b>Microservices</b> Hexagonale</span>
+          <span class="badge"><b>Accessibilité</b> RGAA • DSFR</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#experience">
+            Voir l’expérience
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </a>
+          <a class="btn" href="#competences">
+            Compétences clés
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M7 14l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </a>
+          <a class="btn" href="#realisations">
+            Points différenciants
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2l3 7h7l-5.7 4.1L18.5 22 12 17.8 5.5 22l2.2-8.9L2 9h7l3-7Z"
+                    stroke="currentColor" stroke-width="1.4" opacity=".95" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="side-card reveal" id="contact">
+        <h3 style="margin:0 0 8px; font-size: 14px; letter-spacing:.2px;">Contact</h3>
+        <p style="margin:0; color: var(--muted); font-size: 13px; line-height:1.6;">
+          Réponse rapide • échanges clairs • orientation valeur métier.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <div aria-hidden="true">📞</div>
+            <div>
+              <small>Téléphone</small>
+              <a href="tel:+33760468095">+33 7 60 46 80 95</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div aria-hidden="true">✉️</div>
+            <div>
+              <small>Email</small>
+              <a href="mailto:elh.elmansouri@gmail.com">elh.elmansouri@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div aria-hidden="true">🔗</div>
+            <div>
+              <small>LinkedIn</small>
+              <a href="https://linkedin.com/in/elmansourielhoussin" target="_blank" rel="noreferrer">linkedin.com/in/elmansourielhoussin</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; display:grid; gap:10px;">
+          <div class="card" style="background: rgba(0,0,0,.12); box-shadow:none;">
+            <h3 style="margin:0 0 6px;">Positionnement</h3>
+            <p style="margin:0;">
+              Full Stack orienté qualité : performance, maintenabilité, tests automatisés, livraison continue et
+              architecture moderne.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- DOMAINES -->
+  <section class="container reveal">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Domaines d’intervention</h2>
+        <p class="section-desc">Ce que je fais de mieux — avec une approche pragmatique “production-ready”.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Modernisation & Front Angular</h3>
+        <p>Conception d’IHM, refactor, performance, lazy loading, RxJS, Design System (DSFR) et conformité RGAA.</p>
+      </div>
+      <div class="card">
+        <h3>Back Spring Boot & Microservices</h3>
+        <p>API REST, architecture hexagonale, persistance (Hibernate/JPA), sécurité (OAuth2/JWT), intégration Kafka.</p>
+      </div>
+      <div class="card">
+        <h3>CI/CD & Excellence opérationnelle</h3>
+        <p>Pipelines Jenkins/GitLab, packaging Maven, Docker, Nexus, qualité (SonarQube) et monitoring.</p>
+      </div>
+      <div class="card">
+        <h3>Qualité & Tests</h3>
+        <p>Stratégie tests unitaires/intégration/E2E : JUnit, Jest, Karate, TDD/BDD, réduction des régressions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="container" id="experience">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">Expériences professionnelles</h2>
+        <p class="section-desc">Impact concret, livrables, qualité, collaboration métier et amélioration continue.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <article class="xp reveal">
+        <div class="xp-top">
+          <div>
+            <div class="xp-role">Développeur Full Stack Java/Angular — FranceAgriMer</div>
+            <div class="xp-meta">Paris • Octobre 2022 — Présent</div>
+          </div>
+          <div class="xp-meta">Plateforme d’acquisition de données • Ministère de l’Agriculture</div>
+        </div>
+        <ul>
+          <li>Développement de <b>3 applications critiques</b> (Angular 18+, Spring Boot) avec <b>RGAA</b> et <b>DSFR</b>.</li>
+          <li>Automatisation des tests (Jest, JUnit, Karate) + intégration CI/CD Jenkins → <b>moins de régressions</b> en production.</li>
+          <li>Amélioration de composants legacy → code plus maintenable et <b>-30%</b> de temps moyen de correction d’incidents.</li>
+          <li>Collaboration métier : ateliers de spécification, cérémonies Agile, montée en qualité sur le delivery.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Angular 18+</span><span class="chip">Java 17</span><span class="chip">Spring Boot</span>
+          <span class="chip">Karate (BDD)</span><span class="chip">Jest</span><span class="chip">JUnit</span>
+          <span class="chip">Jenkins</span><span class="chip">GitLab</span><span class="chip">Jira/Confluence</span>
+        </div>
+      </article>
+
+      <article class="xp reveal">
+        <div class="xp-top">
+          <div>
+            <div class="xp-role">Développeur Full Stack Java/Angular — Mutex</div>
+            <div class="xp-meta">Paris • Septembre 2019 — Septembre 2022</div>
+          </div>
+          <div class="xp-meta">Assurance • Dématérialisation documentaire • Traitement de flux</div>
+        </div>
+        <ul>
+          <li>Application de supervision documentaire (Angular, Spring Boot) avec interfaces modernes et <b>graphiques interactifs</b>.</li>
+          <li>Architecture front évolutive (lazy loading, RxJS) + contribution à l’architecture back (REST, persistance).</li>
+          <li>Encadrement d’un développeur junior et diffusion des bonnes pratiques.</li>
+          <li>Migration & optimisation des batchs vers <b>Spring Batch</b> : réduction dette technique et amélioration perf.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Angular</span><span class="chip">Spring Boot</span><span class="chip">Spring Batch</span>
+          <span class="chip">Oracle</span><span class="chip">JUnit/Jest</span><span class="chip">Jenkins</span>
+          <span class="chip">GitLab/Bitbucket</span>
+        </div>
+      </article>
+
+      <article class="xp reveal">
+        <div class="xp-top">
+          <div>
+            <div class="xp-role">Développeur Full Stack Java/Angular — INFOSAT</div>
+            <div class="xp-meta">Agadir • Février 2016 — Août 2019</div>
+          </div>
+          <div class="xp-meta">Développement & évolution d’applications de gestion • Agile</div>
+        </div>
+        <ul>
+          <li>Développement de fonctionnalités Java/Spring et Angular → amélioration UX et performance.</li>
+          <li>Maintenance corrective et évolutive → fiabilité, disponibilité, résolution d’anomalies.</li>
+          <li>Tests automatisés (JUnit, Karma) + intégration continue → livraison plus rapide et stable.</li>
+          <li>Collaboration métier → solutions adaptées, satisfaction client.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Angular 6</span><span class="chip">Java 8</span><span class="chip">Spring</span>
+          <span class="chip">Hibernate/JPA</span><span class="chip">MariaDB/MySQL</span><span class="chip">Jenkins</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMPETENCES -->
+  <section class="container" id="competences">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">Compétences</h2>
+        <p class="section-desc">Une lecture “marché” : stack, architecture, delivery, qualité, collaboration.</p>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="skill reveal" data-skill="92">
+        <div class="skill-head">
+          <b>Angular • RxJS • Angular Material</b>
+          <small>Expertise front</small>
+        </div>
+        <div class="bar"><i></i></div>
+        <small style="color:var(--muted); line-height:1.55;">
+          Routage, formulaires, lazy loading, patterns RxJS, composants maintenables, accessibilité, design system.
+        </small>
+      </div>
+
+      <div class="skill reveal" data-skill="88">
+        <div class="skill-head">
+          <b>Java • Spring Boot • Hibernate/JPA</b>
+          <small>Back & APIs</small>
+        </div>
+        <div class="bar"><i></i></div>
+        <small style="color:var(--muted); line-height:1.55;">
+          API REST, architecture hexagonale, persistance, sécurité (OAuth2/JWT), performances, microservices.
+        </small>
+      </div>
+
+      <div class="skill reveal" data-skill="86">
+        <div class="skill-head">
+          <b>CI/CD • Jenkins • GitLab • Maven</b>
+          <small>Delivery</small>
+        </div>
+        <div class="bar"><i></i></div>
+        <small style="color:var(--muted); line-height:1.55;">
+          Pipelines, quality gates, intégration continue, packaging, déploiements, gestion des artefacts (Nexus).
+        </small>
+      </div>
+
+      <div class="skill reveal" data-skill="90">
+        <div class="skill-head">
+          <b>Tests • JUnit • Jest • Karate • TDD/BDD</b>
+          <small>Qualité</small>
+        </div>
+        <div class="bar"><i></i></div>
+        <small style="color:var(--muted); line-height:1.55;">
+          Couverture pertinente, tests API/contrats, prévention régressions, automatisation et industrialisation.
+        </small>
+      </div>
+
+      <div class="skill reveal" data-skill="78">
+        <div class="skill-head">
+          <b>Kafka • Événementiel • Systèmes distribués</b>
+          <small>Intégration</small>
+        </div>
+        <div class="bar"><i></i></div>
+        <small style="color:var(--muted); line-height:1.55;">
+          Échanges asynchrones, robustesse, découplage et flux métier.
+        </small>
+      </div>
+
+      <div class="skill reveal" data-skill="82">
+        <div class="skill-head">
+          <b>Agile • Jira/Confluence • Mentorat</b>
+          <small>Collaboration</small>
+        </div>
+        <div class="bar"><i></i></div>
+        <small style="color:var(--muted); line-height:1.55;">
+          Ateliers métier, cérémonies, encadrement junior, diffusion bonnes pratiques, alignement produit.
+        </small>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top: 14px;">
+      <div class="card reveal">
+        <h3>Stack & outils</h3>
+        <p>
+          Java (8–17+), J2EE, Spring Boot 3, Spring Batch, Spring Data, Hibernate,
+          Angular (8→19+), RxJS, React/Next.js, NestJS, Docker, SonarQube, ESLint/Prettier.
+        </p>
+      </div>
+      <div class="card reveal">
+        <h3>Bases de données & sécurité</h3>
+        <p>
+          Oracle, PostgreSQL, MySQL, MariaDB • OAuth2, JWT, Keycloak • Linux • DevSecOps.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALEUR -->
+  <section class="container" id="realisations">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">Ce qui ajoute de la valeur sur le marché</h2>
+        <p class="section-desc">Un profil “senior delivery” : fiabilité, industrialisation, conformité, impact.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Qualité mesurable</h3>
+        <p>Réduction des incidents & des régressions via une stratégie de tests industrialisée + CI/CD.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Modernisation maîtrisée</h3>
+        <p>Refactor legacy, architecture front évolutive, clean code, SOLID, patterns, performance.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Contexte public & conformité</h3>
+        <p>DSFR + RGAA : accessibilité et standards exigeants (projets publics), qualité UX et conformité.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Reconnaissance & communauté</h3>
+        <p>Speaker GDG Agadir • Guinness (hackathon mondial) • Hajj Hackathon 2018.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION -->
+  <section class="container" id="formation">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">Formation & langues</h2>
+        <p class="section-desc">Fondations + certifications + communication.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Formation</h3>
+        <p>
+          Diplôme en Développement Informatique — ISTA, Ouarzazate (Juin 2015)<br/>
+          Microsoft Specialist Certificate — Programming in HTML5 with JavaScript and CSS3
+        </p>
+      </div>
+      <div class="card reveal">
+        <h3>Langues</h3>
+        <p>Français : courant • Anglais : professionnel</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+      <div>© <span id="year"></span> EL Houssaine EL Mansouri • Portfolio/CV en ligne</div>
+      <div style="opacity:.9;">Java • Angular • Spring Boot • CI/CD • Tests • Microservices</div>
+    </div>
+  </footer>
+
+  <script>
+    // -------------------------
+    // Helpers
+    // -------------------------
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    // -------------------------
+    // Year
+    // -------------------------
+    $("#year").textContent = new Date().getFullYear();
+
+    // -------------------------
+    // Scroll reveal
+    // -------------------------
+    const revealObserver = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          revealObserver.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.14 });
+
+    $$(".reveal").forEach(el => revealObserver.observe(el));
+
+    // -------------------------
+    // Skills progress animation
+    // -------------------------
+    const skillObserver = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const box = e.target;
+        const pct = Math.max(0, Math.min(100, parseInt(box.dataset.skill || "0", 10)));
+        const fill = box.querySelector(".bar > i");
+        if (fill) fill.style.width = pct + "%";
+        skillObserver.unobserve(box);
+      }
+    }, { threshold: 0.35 });
+
+    $$(".skill[data-skill]").forEach(el => skillObserver.observe(el));
+
+    // -------------------------
+    // Active nav pill on scroll
+    // -------------------------
+    const navLinks = $$("#navLinks a.pill");
+    const sections = navLinks
+      .map(a => ({ a, id: (a.getAttribute("href") || "").replace("#","") }))
+      .map(x => ({...x, el: document.getElementById(x.id)}))
+      .filter(x => x.el);
+
+    const navObserver = new IntersectionObserver((entries) => {
+      // pick the most visible intersecting section
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visible) return;
+      const id = visible.target.id;
+
+      navLinks.forEach(a => a.classList.toggle("active", (a.getAttribute("href") === "#" + id)));
+    }, { threshold: [0.25, 0.5, 0.75] });
+
+    sections.forEach(s => navObserver.observe(s.el));
+
+    // -------------------------
+    // Subtle particles background (no library)
+    // -------------------------
+    const canvas = $("#particles");
+    const ctx = canvas.getContext("2d", { alpha: true });
+
+    const DPR = Math.min(2, window.devicePixelRatio || 1);
+    function resize(){
+      canvas.width = Math.floor(innerWidth * DPR);
+      canvas.height = Math.floor(innerHeight * DPR);
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }
+    addEventListener("resize", resize, { passive:true });
+    resize();
+
+    const N = Math.max(28, Math.floor(Math.min(innerWidth, 1200) / 28));
+    const dots = Array.from({length: N}, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: 1 + Math.random() * 2.1,
+      vx: (-0.18 + Math.random() * 0.36),
+      vy: (-0.14 + Math.random() * 0.28),
+      a: 0.10 + Math.random() * 0.22
+    }));
+
+    function draw(){
+      ctx.clearRect(0,0,innerWidth, innerHeight);
+
+      // dots
+      for (const d of dots){
+        d.x += d.vx;
+        d.y += d.vy;
+
+        if (d.x < -20) d.x = innerWidth + 20;
+        if (d.x > innerWidth + 20) d.x = -20;
+        if (d.y < -20) d.y = innerHeight + 20;
+        if (d.y > innerHeight + 20) d.y = -20;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${d.a})`;
+        ctx.fill();
+      }
+
+      // connections (very subtle)
+      for (let i=0;i<dots.length;i++){
+        for (let j=i+1;j<dots.length;j++){
+          const a = dots[i], b = dots[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.hypot(dx,dy);
+          if (dist < 120){
+            const alpha = (1 - dist/120) * 0.10;
+            ctx.strokeStyle = `rgba(110,231,255,${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y);
+            ctx.lineTo(b.x,b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
